@@ -614,3 +614,53 @@ section {
   color: var(--text-muted);
   line-height: 1.55;
 }
+
+/* ---------- GALLERY · achievements / testimonials ---------- */
+.gallery {
+  display: grid;
+  gap: 16px;
+}
+.gallery-2 { grid-template-columns: 1fr 1fr; }
+.gallery-1 { grid-template-columns: 1fr; }
+
+.poster, .testimonial {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.poster img, .testimonial img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.poster figcaption {
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--primary-softer);
+}
+.testimonial blockquote {
+  padding: 16px 18px;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--text);
+  border-top: 2px solid var(--primary-soft);
+  font-style: italic;
+  position: relative;
+}
+.testimonial blockquote::before {
+  content: "“";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  font-size: 48px;
+  color: var(--primary-soft);
+  line-height: 1;
+  font-family: serif;
+}

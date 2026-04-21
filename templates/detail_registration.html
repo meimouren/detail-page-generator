@@ -49,6 +49,25 @@
   </div>
 </section>
 
+{% if sku.achievements %}
+<!-- S · Achievements (前置 · 社会证明先行) -->
+<section data-id="achievements">
+  <div class="s-head">
+    <span class="caption">{{ sku.achievements.caption | default('STUDENT RESULTS') }}</span>
+    <h2>{{ sku.achievements.title_prefix | default('学员') }} <span class="hl">{{ sku.achievements.title_hl | default('真实战绩') }}</span></h2>
+    {% if sku.achievements.sub %}<p class="sub">{{ sku.achievements.sub }}</p>{% endif %}
+  </div>
+  <div class="gallery gallery-{{ sku.achievements.cols | default(1) }}">
+    {% for a in sku.achievements['items'] %}
+    <figure class="poster">
+      <img src="{{ a.image | file_url }}" alt="{{ a.caption | default('') }}" />
+      {% if a.caption %}<figcaption>{{ a.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <!-- S03 · Service Scope -->
 <section data-id="service">
   <div class="s-head">
@@ -105,6 +124,25 @@
   <div class="points">
     {% for a in sku.audience %}
     <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if sku.testimonials %}
+<!-- S · Testimonials -->
+<section data-id="testimonials">
+  <div class="s-head">
+    <span class="caption">{{ sku.testimonials.caption | default('WHAT PARENTS SAY') }}</span>
+    <h2>{{ sku.testimonials.title_prefix | default('真实') }} <span class="hl">{{ sku.testimonials.title_hl | default('学员好评') }}</span></h2>
+    {% if sku.testimonials.sub %}<p class="sub">{{ sku.testimonials.sub }}</p>{% endif %}
+  </div>
+  <div class="gallery gallery-{{ sku.testimonials.cols | default(2) }}">
+    {% for t in sku.testimonials['items'] %}
+    <figure class="testimonial">
+      <img src="{{ t.image | file_url }}" alt="" />
+      {% if t.quote %}<blockquote>{{ t.quote }}</blockquote>{% endif %}
+    </figure>
     {% endfor %}
   </div>
 </section>

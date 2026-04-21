@@ -63,6 +63,28 @@ timeline:
   - { tag: "考后 4-6 周", txt: "官方出分推送 · 第一时间告知成绩" }
   - { tag: "考后 6-8 周", txt: "分数线公布 · 发放电子证书 · AIME 晋级通知" }
 
+achievements:
+  caption: STUDENT RESULTS
+  title_prefix: 往届学员
+  title_hl: 真实战绩
+  sub: 晋级 AIME · 全球奖项 · 名校加分 · 每一张都可核验
+  cols: 1
+  items:
+    - { image: "assets/achievements/2025_AMC1012.png", caption: "2025 AMC10/12 学员获奖战绩" }
+    - { image: "assets/achievements/2025_AIME2.png",  caption: "2025 AIME 学员晋级战绩" }
+
+testimonials:
+  caption: WHAT PARENTS SAY
+  title_prefix: 家长学员
+  title_hl: 真实好评
+  sub: 真实截图 · 未经修改 · 来自历届备考家庭
+  cols: 2
+  items:
+    - { image: "assets/testimonials/AMC高分好评-1.jpg" }
+    - { image: "assets/testimonials/AMC高分好评-2.jpg" }
+    - { image: "assets/testimonials/AMC高分好评-3.jpg" }
+    - { image: "assets/testimonials/AMC高分好评-4.jpg" }
+
 faq:
   - q: AMC10 和 AMC12 我该报哪个?
     a: 年级 + 水平双维度建议。9-10 年级(<17.5 岁)优先 AMC10(前 2.5% 晋级 AIME);11-12 年级(<19.5 岁)只能报 AMC12(前 5% 晋级 AIME);模考稳定 100+ 的 9-10 年级同学可同时报两项。下单前顾问会 1v1 给出建议。

@@ -28,11 +28,16 @@ def load_sku(sku_name: str) -> dict:
     raise FileNotFoundError(f"SKU yaml not found: {sku_name}")
 
 
+def _file_url(rel_path: str) -> str:
+    return (ROOT / rel_path).resolve().as_uri()
+
+
 def render_html(sku: dict) -> str:
     env = Environment(
         loader=FileSystemLoader(TPL_DIR),
         autoescape=select_autoescape(["html"]),
     )
+    env.filters["file_url"] = _file_url
     tpl = env.get_template(f"detail_{sku['product_type']}.html")
     css = (TPL_DIR / "design_system.css").read_text(encoding="utf-8")
     return tpl.render(sku=sku, design_system_css=css)
@@ -55,7 +60,7 @@ def render_png(sku_name: str) -> None:
             device_scale_factor=SCALE,
         )
         page = context.new_page()
-        page.set_content(html, wait_until="networkidle")
+        page.goto(preview_html.resolve().as_uri(), wait_until="networkidle")
 
         full_path = out_dir / "_full.png"
         page.screenshot(path=str(full_path), full_page=True)
