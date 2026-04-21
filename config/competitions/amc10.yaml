@@ -1,0 +1,473 @@
+# ============================================================
+# 商品拆解清单 · AMC10 美国数学竞赛 (10年级组)
+# ------------------------------------------------------------
+# 拆解方：Claude
+# 规则：按"产品类型 × 细分维度"展开所有可售卖 SKU
+# 说明：正式课不拆（人工上架），体验课仅拆直播/试听/录播
+# ============================================================
+
+meta:
+  competition_code: AMC10
+  competition_name: AMC10 美国数学竞赛 · 10 年级组
+  category: math
+  target_grade: [9, 10]
+  default_theme: azure       # 默认清新蓝；高端单品可切 crimson
+  total_products: 41
+  total_bundles: 6
+  total_skus: 47
+
+# ============================================================
+# 一、水平测试  (mock_test · 6 SKUs)
+# 维度：难度(入门/进阶/冲刺) × 题量(25/50)
+# ============================================================
+mock_tests:
+  - id: AMC10-MOCK-ENTRY-25
+    subtype: entry
+    title: AMC10 水平摸底测试 · 入门 25 题
+    short_title: 入门摸底 25题
+    price_range: [9.9, 19.9]
+    duration_min: 60
+    delivery: online
+    selling_points:
+      - 25 题覆盖常考知识点分布
+      - 出分即诊断，告诉你差几分
+      - 附赠知识点薄弱清单
+    target_audience: 刚开始接触 AMC10 / 想先摸摸底再决定要不要备考
+
+  - id: AMC10-MOCK-ENTRY-50
+    subtype: entry
+    title: AMC10 完整水平测试 · 入门 50 题
+    short_title: 入门完整 50题
+    price_range: [19.9, 39.9]
+    duration_min: 120
+    delivery: online
+    selling_points: [全真 50 题, 完整难度分布, 生成详细诊断报告]
+    target_audience: 想完整估分 / 刚启动备考阶段
+
+  - id: AMC10-MOCK-PROG-25
+    subtype: progressive
+    title: AMC10 进阶水平测试 · 25 题 · 重点题型
+    short_title: 进阶摸底 25题
+    price_range: [19.9, 39.9]
+    duration_min: 60
+    delivery: online
+    selling_points: [25 题聚焦中高难度, 题型覆盖计数/数论/概率, 按题型给诊断]
+    target_audience: 已刷过一轮基础 / 想看题型掌握度
+
+  - id: AMC10-MOCK-PROG-50
+    subtype: progressive
+    title: AMC10 进阶水平测试 · 50 题 · 全题型
+    short_title: 进阶完整 50题
+    price_range: [39.9, 69.9]
+    duration_min: 120
+    delivery: online
+    selling_points: [覆盖全部 7 大题型, 难度梯度由易到难, 附近 3 年真题对标]
+    target_audience: 备考中期 / 想全面看题型弱项
+
+  - id: AMC10-MOCK-SPRINT-25
+    subtype: sprint
+    title: AMC10 冲刺模拟测试 · 25 题 · 限时高压
+    short_title: 冲刺模拟 25题
+    price_range: [29.9, 59.9]
+    duration_min: 45
+    delivery: online
+    selling_points: [模拟赛场节奏, 限时 45 分钟, 按分数段对标历届分数线]
+    target_audience: 赛前 1-2 个月 / 需要适应限时压力
+
+  - id: AMC10-MOCK-SPRINT-50
+    subtype: sprint
+    title: AMC10 冲刺模拟测试 · 50 题 · 双套赛前演练
+    short_title: 冲刺双套 50题
+    price_range: [59.9, 99.9]
+    duration_min: 150
+    delivery: online
+    selling_points: [两套完整冲刺卷, 严格按真题难度, 生成拿奖概率预测]
+    target_audience: 赛前最后冲刺 / 需要多次实战演练
+
+# ============================================================
+# 二、报名服务  (registration · 8 SKUs)
+# 维度：考区(线上/北上广深/其他线下) × 批次(春/秋)
+# ============================================================
+registrations:
+  - id: AMC10-REG-ONLINE-SPRING
+    region: online
+    batch: spring
+    title: AMC10 2025 春季 · 线上考位保留服务
+    price_range: [199, 299]
+    delivery: service
+    selling_points: [官方渠道保留线上考位, 含报名指引, 考试平台操作答疑]
+    target_audience: 不想折腾报名流程 / 希望省心参赛
+
+  - id: AMC10-REG-ONLINE-AUTUMN
+    region: online
+    batch: autumn
+    title: AMC10 2025 秋季 · 线上考位保留服务
+    price_range: [199, 299]
+    delivery: service
+    selling_points: [秋季批次考位保留, 全程客服对接, 考前提醒]
+    target_audience: 秋季考试 / 想提前锁定考位
+
+  - id: AMC10-REG-BJ-SPRING
+    region: beijing
+    batch: spring
+    title: AMC10 2025 春季 · 北京线下考位
+    price_range: [299, 499]
+    delivery: service
+    selling_points: [北京线下官方考点, 含考务协调, 考试当天现场支持]
+    target_audience: 北京地区考生 / 偏好线下应试
+
+  - id: AMC10-REG-SH-SPRING
+    region: shanghai
+    batch: spring
+    title: AMC10 2025 春季 · 上海线下考位
+    price_range: [299, 499]
+    delivery: service
+    selling_points: [上海线下官方考点, 全程报名代办, 考场信息同步]
+    target_audience: 上海地区考生
+
+  - id: AMC10-REG-GZ-SPRING
+    region: guangzhou
+    batch: spring
+    title: AMC10 2025 春季 · 广州线下考位
+    price_range: [299, 499]
+    delivery: service
+    selling_points: [广州线下官方考点, 含考务协调, 考前信息通知]
+    target_audience: 广州/大湾区考生
+
+  - id: AMC10-REG-SZ-SPRING
+    region: shenzhen
+    batch: spring
+    title: AMC10 2025 春季 · 深圳线下考位
+    price_range: [299, 499]
+    delivery: service
+    selling_points: [深圳线下官方考点, 全程报名代办, 考场接驳信息]
+    target_audience: 深圳地区考生
+
+  - id: AMC10-REG-OTHER-SPRING
+    region: other
+    batch: spring
+    title: AMC10 2025 春季 · 其他城市线下考位
+    price_range: [399, 599]
+    delivery: service
+    selling_points: [覆盖其他主要城市考点, 考位协调, 出差/转运建议]
+    target_audience: 北上广深以外城市 / 无本地考点
+
+  - id: AMC10-REG-OTHER-AUTUMN
+    region: other
+    batch: autumn
+    title: AMC10 2025 秋季 · 其他城市线下考位
+    price_range: [399, 599]
+    delivery: service
+    selling_points: [秋季批次他省考位, 灵活安排, 考务同步跟进]
+    target_audience: 秋季考试 / 本地无官方考点
+
+# ============================================================
+# 三、真题资料  (past_papers · 12 SKUs)
+# 维度：年份段(3) × 形态(纸质完整/纸质纯题/PDF完整/PDF纯题)
+# ============================================================
+past_papers:
+  - id: AMC10-PAST-2010-2014-PAPER-FULL
+    year_range: 2010-2014
+    form: paper
+    with_solutions: true
+    title: AMC10 真题合集 2010-2014 · 纸质版 · 含详解
+    price_range: [49, 79]
+    selling_points: [5 年真题完整装订, 含逐题详解, 印刷清晰]
+
+  - id: AMC10-PAST-2010-2014-PAPER-ONLY
+    year_range: 2010-2014
+    form: paper
+    with_solutions: false
+    title: AMC10 真题合集 2010-2014 · 纸质版 · 纯题
+    price_range: [29, 49]
+    selling_points: [纯题练习用, 无干扰做题, 含标准答案页]
+
+  - id: AMC10-PAST-2010-2014-PDF-FULL
+    year_range: 2010-2014
+    form: pdf
+    with_solutions: true
+    title: AMC10 真题合集 2010-2014 · 电子版 · 含详解
+    price_range: [29, 49]
+    selling_points: [即买即下载, 含逐题详解, 支持打印]
+
+  - id: AMC10-PAST-2010-2014-PDF-ONLY
+    year_range: 2010-2014
+    form: pdf
+    with_solutions: false
+    title: AMC10 真题合集 2010-2014 · 电子版 · 纯题
+    price_range: [19, 29]
+    selling_points: [纯题电子版, 可直接打印, 搭配答案另售]
+
+  - id: AMC10-PAST-2015-2019-PAPER-FULL
+    year_range: 2015-2019
+    form: paper
+    with_solutions: true
+    title: AMC10 真题合集 2015-2019 · 纸质版 · 含详解
+    price_range: [59, 89]
+    selling_points: [5 年真题完整装订, 含逐题详解, 每年套题清晰分册]
+
+  - id: AMC10-PAST-2015-2019-PAPER-ONLY
+    year_range: 2015-2019
+    form: paper
+    with_solutions: false
+    title: AMC10 真题合集 2015-2019 · 纸质版 · 纯题
+    price_range: [39, 59]
+    selling_points: [纯题练习, 含答案页, 适合刷题]
+
+  - id: AMC10-PAST-2015-2019-PDF-FULL
+    year_range: 2015-2019
+    form: pdf
+    with_solutions: true
+    title: AMC10 真题合集 2015-2019 · 电子版 · 含详解
+    price_range: [39, 59]
+    selling_points: [即买即下, 含详解, 可搜索可打印]
+
+  - id: AMC10-PAST-2015-2019-PDF-ONLY
+    year_range: 2015-2019
+    form: pdf
+    with_solutions: false
+    title: AMC10 真题合集 2015-2019 · 电子版 · 纯题
+    price_range: [19, 29]
+    selling_points: [纯题电子版, 纯刷题体验, 含标准答案]
+
+  - id: AMC10-PAST-2020-2024-PAPER-FULL
+    year_range: 2020-2024
+    form: paper
+    with_solutions: true
+    title: AMC10 真题合集 2020-2024 · 纸质版 · 含详解
+    price_range: [79, 109]
+    selling_points: [最近 5 年真题, 最贴近当前考情, 含详解]
+
+  - id: AMC10-PAST-2020-2024-PAPER-ONLY
+    year_range: 2020-2024
+    form: paper
+    with_solutions: false
+    title: AMC10 真题合集 2020-2024 · 纸质版 · 纯题
+    price_range: [49, 79]
+    selling_points: [最近真题纯题版, 含答案页, 考前高频使用]
+
+  - id: AMC10-PAST-2020-2024-PDF-FULL
+    year_range: 2020-2024
+    form: pdf
+    with_solutions: true
+    title: AMC10 真题合集 2020-2024 · 电子版 · 含详解
+    price_range: [49, 79]
+    selling_points: [最新真题电子版, 含详解, 秒下载]
+
+  - id: AMC10-PAST-2020-2024-PDF-ONLY
+    year_range: 2020-2024
+    form: pdf
+    with_solutions: false
+    title: AMC10 真题合集 2020-2024 · 电子版 · 纯题
+    price_range: [29, 49]
+    selling_points: [最新真题纯题, 电子版即下即用, 刷题神器]
+
+# ============================================================
+# 四、体验课  (trial_class · 3 SKUs)
+# ============================================================
+trial_classes:
+  - id: AMC10-TRIAL-LIVE-1H
+    subtype: live
+    title: AMC10 体验课 · 1 小时直播体验
+    price_range: [0, 9.9]
+    duration_min: 60
+    delivery: live
+    selling_points: [名师主讲 1 小时, 解析真题高频题型, 含课后提问]
+    target_audience: 想先感受教学风格 / 决定要不要报正式课
+
+  - id: AMC10-TRIAL-LIVE-2H
+    subtype: trial
+    title: AMC10 试听课 · 2 小时系统试听
+    price_range: [9.9, 29.9]
+    duration_min: 120
+    delivery: live
+    selling_points: [2 小时完整一节, 对标正式课风格, 含配套讲义]
+    target_audience: 想完整体验一节 / 对正式课犹豫
+
+  - id: AMC10-TRIAL-RECORD
+    subtype: record
+    title: AMC10 体验课 · 录播回放
+    price_range: [0, 9.9]
+    duration_min: 60
+    delivery: record
+    selling_points: [随时观看, 不限次回放, 含讲义下载]
+    target_audience: 时间不便参加直播 / 想先看风格再决定
+
+# ============================================================
+# 五、正式课  (formal_course · 人工上架，本清单不自动生成)
+# ------------------------------------------------------------
+# 原因：正式课需要老师信息、课表、排期等动态内容，由人工上架
+# ============================================================
+
+# ============================================================
+# 六、赛事教材  (textbook · 6 SKUs)
+# 维度：册别(基础/进阶/套装) × 载体(纸质/电子)
+# ============================================================
+textbooks:
+  - id: AMC10-BOOK-BASIC-PAPER
+    volume: basic
+    form: paper
+    title: AMC10 备考教材 · 基础册 · 纸质版
+    price_range: [68, 108]
+    selling_points: [章节知识点分层, 题型训练配解析, 易错点标注]
+    target_audience: 入门与打底阶段 / 系统梳理需求
+
+  - id: AMC10-BOOK-BASIC-PDF
+    volume: basic
+    form: pdf
+    title: AMC10 备考教材 · 基础册 · 电子版
+    price_range: [39, 69]
+    selling_points: [可搜索可打印, 含全部纸质内容, 即买即下]
+    target_audience: 偏好电子阅读 / 方便检索查找
+
+  - id: AMC10-BOOK-ADV-PAPER
+    volume: advanced
+    form: paper
+    title: AMC10 备考教材 · 进阶册 · 纸质版
+    price_range: [88, 128]
+    selling_points: [中高难度专项, 题型策略卡, 限时训练模块]
+    target_audience: 已完成基础册 / 冲击奖项阶段
+
+  - id: AMC10-BOOK-ADV-PDF
+    volume: advanced
+    form: pdf
+    title: AMC10 备考教材 · 进阶册 · 电子版
+    price_range: [59, 89]
+    selling_points: [进阶内容电子版, 可拷贝到 iPad 学习, 含答案单独文件]
+    target_audience: 进阶阶段 / 偏好电子学习
+
+  - id: AMC10-BOOK-SET-PAPER
+    volume: set
+    form: paper
+    title: AMC10 备考教材套装 · 基础 + 进阶 · 纸质版
+    price_range: [138, 198]
+    selling_points: [基础 + 进阶一次配齐, 套装优惠价, 含赠品学习计划表]
+    target_audience: 零基础完整备考 / 打底到冲刺一套走完
+
+  - id: AMC10-BOOK-SET-PDF
+    volume: set
+    form: pdf
+    title: AMC10 备考教材套装 · 基础 + 进阶 · 电子版
+    price_range: [79, 139]
+    selling_points: [套装电子版, 打包优惠, 立即下载开始]
+    target_audience: 电子版用户的完整套装选择
+
+# ============================================================
+# 七、赛事规划  (planning · 6 SKUs)
+# 维度：时长(月/季/年) × 类型(赛事专项/留学综合)
+# ============================================================
+plannings:
+  - id: AMC10-PLAN-CONTEST-MONTH
+    scope: contest
+    duration: month
+    title: AMC10 赛事规划 · 月度专项 · 1 对 1
+    price_range: [999, 1999]
+    delivery: service
+    selling_points: [月度赛事专项规划, 按当前基础定路径, 周度学习追踪]
+    target_audience: 备考周期较短 / 需要月度级节奏管理
+
+  - id: AMC10-PLAN-CONTEST-QUARTER
+    scope: contest
+    duration: quarter
+    title: AMC10 赛事规划 · 季度专项 · 1 对 1
+    price_range: [2999, 4999]
+    delivery: service
+    selling_points: [3 个月完整规划, 阶段目标明确, 双周复盘会议]
+    target_audience: 标准备考周期 / 希望系统推进
+
+  - id: AMC10-PLAN-CONTEST-YEAR
+    scope: contest
+    duration: year
+    title: AMC10 赛事规划 · 年度专项 · 1 对 1 · 不限时
+    price_range: [8999, 15999]
+    delivery: service
+    theme: crimson
+    selling_points: [全年赛事护航, 含 AMC10→AMC12 进阶衔接, 全程答疑不限时]
+    target_audience: 长线备考 / 冲刺大奖项目标
+
+  - id: AMC10-PLAN-COLLEGE-MONTH
+    scope: college
+    duration: month
+    title: 留学背景规划 · 月度 · 含 AMC 方向
+    price_range: [1499, 2999]
+    delivery: service
+    selling_points: [月度留学背景规划, AMC 作为重要成果整合, 含活动选型建议]
+    target_audience: 留学规划初期 / AMC 作为背景的一部分
+
+  - id: AMC10-PLAN-COLLEGE-QUARTER
+    scope: college
+    duration: quarter
+    title: 留学背景规划 · 季度 · 含 AMC 方向
+    price_range: [3999, 6999]
+    delivery: service
+    selling_points: [3 个月背景提升规划, AMC 与其他活动协同, 文书素材预埋]
+    target_audience: 留学规划中期 / 需系统协同
+
+  - id: AMC10-PLAN-COLLEGE-YEAR
+    scope: college
+    duration: year
+    title: 留学背景规划 · 年度 · 含 AMC 方向 · 不限时
+    price_range: [12999, 29999]
+    delivery: service
+    theme: crimson
+    selling_points: [全年留学背景护航, AMC 贯穿始终, 文书 / 活动 / 竞赛全打包]
+    target_audience: 完整留学备战 / 顶级院校冲刺
+
+# ============================================================
+# 八、打包组合  (bundle · 6 SKUs)
+# 常见组合：教材为核心 + 其他模块；以及全家桶
+# ============================================================
+bundles:
+  - id: AMC10-BUNDLE-BOOK-REG
+    title: AMC10 教材 + 报名 · 打包
+    components: [AMC10-BOOK-SET-PAPER, AMC10-REG-ONLINE-SPRING]
+    price_range: [299, 399]
+    discount_hint: 相比单买节省 50-80 元
+    selling_points: [教材 + 考位一站配齐, 省心备考, 打包优惠价]
+    target_audience: 确定参赛 / 需要教材与报名一起搞定
+
+  - id: AMC10-BUNDLE-BOOK-PAST
+    title: AMC10 教材 + 真题 · 打包
+    components: [AMC10-BOOK-SET-PAPER, AMC10-PAST-2020-2024-PAPER-FULL]
+    price_range: [199, 279]
+    discount_hint: 教材真题打包减 40 元
+    selling_points: [教材学方法 + 真题验战力, 经典组合, 打包更划算]
+    target_audience: 刷题派 / 想学完立刻练真题
+
+  - id: AMC10-BUNDLE-BOOK-TRIAL
+    title: AMC10 教材 + 体验课 · 打包
+    components: [AMC10-BOOK-BASIC-PAPER, AMC10-TRIAL-LIVE-2H]
+    price_range: [79, 129]
+    discount_hint: 体验课 1 折优惠
+    selling_points: [教材先看内容 + 试听课感受老师, 决策更稳]
+    target_audience: 犹豫要不要报课 / 先试再决定
+
+  - id: AMC10-BUNDLE-BOOK-PLAN
+    title: AMC10 教材 + 赛事规划 · 打包
+    components: [AMC10-BOOK-SET-PAPER, AMC10-PLAN-CONTEST-QUARTER]
+    price_range: [3099, 5099]
+    discount_hint: 教材免费送
+    selling_points: [规划服务核心 + 教材附赠, 高价值打包]
+    target_audience: 高投入备考 / 要规划 + 教材全套
+
+  - id: AMC10-BUNDLE-PAST-TRIAL
+    title: AMC10 真题 + 体验课 · 打包
+    components: [AMC10-PAST-2020-2024-PDF-FULL, AMC10-TRIAL-LIVE-1H]
+    price_range: [49, 79]
+    discount_hint: 组合省 20 元
+    selling_points: [真题电子版即刷即用 + 体验课找方法, 低成本起步]
+    target_audience: 轻量备考 / 低预算快速启动
+
+  - id: AMC10-BUNDLE-FULL
+    title: AMC10 备考全家桶
+    components:
+      - AMC10-BOOK-SET-PAPER
+      - AMC10-PAST-2020-2024-PAPER-FULL
+      - AMC10-MOCK-SPRINT-50
+      - AMC10-REG-ONLINE-SPRING
+      - AMC10-TRIAL-LIVE-2H
+    price_range: [599, 899]
+    discount_hint: 相比单买节省 200+ 元
+    selling_points: [教材+真题+模拟+报名+试听, 一站备齐, 全家桶折扣力度最大]
+    target_audience: 完整备考刚需 / 一次配齐省心
+    theme: crimson

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('azure') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('mock-test / online') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}<span class="kv"><span class="dot"></span>{{ kv }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Pain Compare (盲目刷题 vs 带诊断测试) -->
+<section data-id="pains">
+  <div class="s-head">
+    <span class="caption">WHY THIS TEST</span>
+    <h2>不是盲刷题 <span class="hl">而是精准诊断</span></h2>
+    <p class="sub">知道差多少 · 知道弱在哪 · 知道怎么补</p>
+  </div>
+  <div class="compare">
+    <div class="col bad">
+      <h4>盲目刷题</h4>
+      <ul>{% for p in sku.pains.bad %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>本次测试</h4>
+      <ul>{% for p in sku.pains.good %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S03 · Test Composition -->
+<section data-id="composition">
+  <div class="s-head">
+    <span class="caption">TEST COMPOSITION</span>
+    <h2>本次测试 <span class="hl">题目构成</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.composition %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S04 · Report Sample -->
+<section data-id="report">
+  <div class="s-head">
+    <span class="caption">DIAGNOSTIC REPORT</span>
+    <h2>你会拿到 <span class="hl">一份怎样的报告</span></h2>
+    <p class="sub">不只有分数 · 还有"哪里弱、怎么补"的行动指引</p>
+  </div>
+  <div class="evidence">
+    <div class="three">
+      {% for c in sku.report %}
+      <div class="col"><h4>{{ c.title }}</h4><p>{{ c.desc }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- S05 · Flow -->
+<section data-id="flow">
+  <div class="s-head">
+    <span class="caption">HOW IT WORKS</span>
+    <h2>测试流程 <span class="hl">四步走</span></h2>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.flow %}
+    <div class="step"><div class="card">
+      <span class="num">STEP {{ loop.index }} / {{ sku.flow | length }}</span>
+      <h3>{{ step.title }}</h3><p>{{ step.desc }}</p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S06 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>按你的阶段 <span class="hl">选合适的测试</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S07 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>常见 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa"><div class="q">{{ f.q }}</div><div class="a">{{ f.a }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>

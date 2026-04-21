@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('crimson') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('bundle / full-kit') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}<span class="kv"><span class="dot"></span>{{ kv }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Components -->
+<section data-id="components">
+  <div class="s-head">
+    <span class="caption">WHAT'S INSIDE</span>
+    <h2>这个组合 <span class="hl">都包含什么</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for c in sku.components %}
+    <div class="tile">
+      <div class="ico">{{ c.ico }}</div>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S03 · Savings -->
+<section data-id="savings">
+  <div class="s-head">
+    <span class="caption">WHY BUNDLE</span>
+    <h2>打包 vs 单买 <span class="hl">省多少</span></h2>
+    <p class="sub">全家桶不是凑数优惠 · 是按备考闭环搭配 · 省钱 + 省心 + 不缺漏</p>
+  </div>
+  <div class="evidence">
+    <div class="three">
+      {% for c in sku.savings %}
+      <div class="col"><h4>{{ c.title }}</h4><p>{{ c.desc }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- S04 · Fit (single vs bundle) -->
+<section data-id="fit">
+  <div class="s-head">
+    <span class="caption">SINGLE vs BUNDLE</span>
+    <h2>单买 vs <span class="hl">打包</span></h2>
+  </div>
+  <div class="compare">
+    <div class="col bad">
+      <h4>单买组合</h4>
+      <ul>{% for p in sku.fit.single %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>打包组合</h4>
+      <ul>{% for p in sku.fit.bundle %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S05 · Usage Flow -->
+<section data-id="flow">
+  <div class="s-head">
+    <span class="caption">HOW TO USE</span>
+    <h2>打包组合 <span class="hl">使用路径</span></h2>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.flow %}
+    <div class="step"><div class="card">
+      <span class="num">STEP {{ loop.index }} / {{ sku.flow | length }}</span>
+      <h3>{{ step.title }}</h3><p>{{ step.desc }}</p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S06 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>哪些同学 <span class="hl">最适合</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S07 · Shipping -->
+<section data-id="shipping">
+  <div class="s-head">
+    <span class="caption">SHIPPING</span>
+    <h2>发货方式 <span class="hl">与时效</span></h2>
+  </div>
+  <div class="points">
+    {% for s in sku.shipping %}
+    <div class="point"><span class="tag">{{ s.tag }}</span><span class="txt">{{ s.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>常见 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa"><div class="q">{{ f.q }}</div><div class="a">{{ f.a }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S09 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>

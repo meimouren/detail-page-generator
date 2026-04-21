@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('azure') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('taobao.com / detail') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}
+    <span class="kv"><span class="dot"></span>{{ kv }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Pain → Solution Compare -->
+<section data-id="pains">
+  <div class="s-head">
+    <span class="caption">PAIN POINTS</span>
+    <h2>你是不是也遇到<span class="hl">这些情况</span></h2>
+    <p class="sub">我们把"章节—题型—策略—易错点"串成一条线</p>
+  </div>
+  <div class="compare">
+    <div class="col bad">
+      <h4>常见问题</h4>
+      <ul>
+        {% for p in sku.pains.bad %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="col good">
+      <h4>本套解决</h4>
+      <ul>
+        {% for p in sku.pains.good %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S03 · Roadmap -->
+<section data-id="roadmap">
+  <div class="s-head">
+    <span class="caption">LEARNING PATH</span>
+    <h2>一张图看懂 <span class="hl">AMC10 → AMC12</span></h2>
+    <p class="sub">按路径学，效率更高</p>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.roadmap %}
+    <div class="step">
+      <div class="card">
+        <span class="num">STEP {{ loop.index }} / {{ sku.roadmap | length }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S04 · Content Structure -->
+<section data-id="structure">
+  <div class="s-head">
+    <span class="caption">CONTENT STRUCTURE</span>
+    <h2>不是堆题<span class="hl">是可训练的结构</span></h2>
+    <p class="sub">每一章都有"方法要点 + 易错提醒 + 训练建议"</p>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.structure %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S05 · Solution Evidence -->
+<section data-id="evidence">
+  <div class="s-head">
+    <span class="caption">EXPLANATION DEMO</span>
+    <h2>解析不止给答案 <span class="hl">把"思路"写出来</span></h2>
+    <p class="sub">看懂思路，才会举一反三</p>
+  </div>
+  <div class="evidence">
+    <div class="three">
+      {% for col in sku.evidence %}
+      <div class="col">
+        <h4>{{ col.title }}</h4>
+        <p>{{ col.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- S06 · Strategy Cards -->
+<section data-id="strategy">
+  <div class="s-head">
+    <span class="caption">TYPE &middot; STRATEGY</span>
+    <h2>常见题型 <span class="hl">一张卡总结一类解法</span></h2>
+    <p class="sub">快速识别题目结构，选对工具</p>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.strategy %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S07 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>按你的基础 <span class="hl">选最合适的开始方式</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point">
+      <span class="tag">{{ a.tag }}</span>
+      <span class="txt">{{ a.txt }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · Choose: AMC10 vs AMC12 -->
+<section data-id="choose">
+  <div class="s-head">
+    <span class="caption">HOW TO PICK</span>
+    <h2>怎么选 <span class="hl">AMC10 还是 AMC12</span></h2>
+  </div>
+  <div class="choose">
+    <table>
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th>AMC10 <span class="rec">推荐先学</span></th>
+          <th>AMC12</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in sku.choose %}
+        <tr>
+          <td>{{ row.k }}</td>
+          <td>{{ row.a10 }}</td>
+          <td>{{ row.a12 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- S09 · What's in Box -->
+<section data-id="box">
+  <div class="s-head">
+    <span class="caption">WHAT YOU GET</span>
+    <h2>到手内容 <span class="hl">一目了然</span></h2>
+  </div>
+  <div class="boxlist">
+    {% for i in sku.box %}
+    <div class="boxitem">
+      <span class="n">{{ "%02d" | format(loop.index) }}</span>
+      <span>{{ i }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S10 · Shipping -->
+<section data-id="shipping">
+  <div class="s-head">
+    <span class="caption">SHIPPING &amp; VERSION</span>
+    <h2>发货方式 <span class="hl">与版本说明</span></h2>
+  </div>
+  <div class="points">
+    {% for s in sku.shipping %}
+    <div class="point">
+      <span class="tag">{{ s.tag }}</span>
+      <span class="txt">{{ s.txt }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S11 · Support -->
+<section data-id="support">
+  <div class="s-head">
+    <span class="caption">AFTER-SALES</span>
+    <h2>售后与答疑 <span class="hl">支持</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for s in sku.support %}
+    <div class="tile">
+      <div class="ico">{{ s.ico }}</div>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S12 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>大家最常问的 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa">
+      <div class="q">{{ f.q }}</div>
+      <div class="a">{{ f.a }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S13 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>

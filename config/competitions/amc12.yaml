@@ -1,0 +1,617 @@
+meta:
+  competition_code: AMC12
+  competition_name: AMC12 美国数学竞赛 · 11-12 年级组
+  category: math
+  target_grade:
+  - 11
+  - 12
+  default_theme: crimson
+  total_products: 41
+  total_bundles: 6
+  total_skus: 47
+mock_tests:
+- id: AMC12-MOCK-ENTRY-25
+  subtype: entry
+  title: AMC12 美国数学竞赛 水平摸底测试 · 入门 25 题
+  short_title: 入门摸底 25题
+  price_range:
+  - 9.9
+  - 19.9
+  duration_min: 60
+  delivery: online
+  selling_points:
+  - 'TODO: 题量卖点'
+  - 'TODO: 诊断报告卖点'
+  - 'TODO: 补弱机制卖点'
+  target_audience: 'TODO: 按 subtype 填写目标人群'
+- id: AMC12-MOCK-ENTRY-50
+  subtype: entry
+  title: AMC12 美国数学竞赛 完整水平测试 · 入门 50 题
+  short_title: 入门完整 50题
+  price_range:
+  - 19.9
+  - 39.9
+  duration_min: 120
+  delivery: online
+  selling_points:
+  - 'TODO: 题量卖点'
+  - 'TODO: 诊断报告卖点'
+  - 'TODO: 补弱机制卖点'
+  target_audience: 'TODO: 按 subtype 填写目标人群'
+- id: AMC12-MOCK-PROG-25
+  subtype: progressive
+  title: AMC12 美国数学竞赛 进阶水平测试 · 25 题 · 重点题型
+  short_title: 进阶摸底 25题
+  price_range:
+  - 19.9
+  - 39.9
+  duration_min: 60
+  delivery: online
+  selling_points:
+  - 'TODO: 题量卖点'
+  - 'TODO: 诊断报告卖点'
+  - 'TODO: 补弱机制卖点'
+  target_audience: 'TODO: 按 subtype 填写目标人群'
+- id: AMC12-MOCK-PROG-50
+  subtype: progressive
+  title: AMC12 美国数学竞赛 进阶水平测试 · 50 题 · 全题型
+  short_title: 进阶完整 50题
+  price_range:
+  - 39.9
+  - 69.9
+  duration_min: 120
+  delivery: online
+  selling_points:
+  - 'TODO: 题量卖点'
+  - 'TODO: 诊断报告卖点'
+  - 'TODO: 补弱机制卖点'
+  target_audience: 'TODO: 按 subtype 填写目标人群'
+- id: AMC12-MOCK-SPRINT-25
+  subtype: sprint
+  title: AMC12 美国数学竞赛 冲刺模拟测试 · 25 题 · 限时高压
+  short_title: 冲刺模拟 25题
+  price_range:
+  - 29.9
+  - 59.9
+  duration_min: 45
+  delivery: online
+  selling_points:
+  - 'TODO: 题量卖点'
+  - 'TODO: 诊断报告卖点'
+  - 'TODO: 补弱机制卖点'
+  target_audience: 'TODO: 按 subtype 填写目标人群'
+- id: AMC12-MOCK-SPRINT-50
+  subtype: sprint
+  title: AMC12 美国数学竞赛 冲刺模拟测试 · 50 题 · 双套赛前演练
+  short_title: 冲刺双套 50题
+  price_range:
+  - 59.9
+  - 99.9
+  duration_min: 150
+  delivery: online
+  selling_points:
+  - 'TODO: 题量卖点'
+  - 'TODO: 诊断报告卖点'
+  - 'TODO: 补弱机制卖点'
+  target_audience: 'TODO: 按 subtype 填写目标人群'
+registrations:
+- id: AMC12-REG-ONLINE-SPRING
+  region: online
+  batch: spring
+  title: AMC12 美国数学竞赛 2025 春季 · 线上考位保留服务
+  price_range:
+  - 199
+  - 299
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-ONLINE-AUTUMN
+  region: online
+  batch: autumn
+  title: AMC12 美国数学竞赛 2025 秋季 · 线上考位保留服务
+  price_range:
+  - 199
+  - 299
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-BE-SPRING
+  region: beijing
+  batch: spring
+  title: AMC12 美国数学竞赛 2025 春季 · 北京考位保留服务
+  price_range:
+  - 299
+  - 499
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-SH-SPRING
+  region: shanghai
+  batch: spring
+  title: AMC12 美国数学竞赛 2025 春季 · 上海考位保留服务
+  price_range:
+  - 299
+  - 499
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-GU-SPRING
+  region: guangzhou
+  batch: spring
+  title: AMC12 美国数学竞赛 2025 春季 · 广州考位保留服务
+  price_range:
+  - 299
+  - 499
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-SH-SPRING
+  region: shenzhen
+  batch: spring
+  title: AMC12 美国数学竞赛 2025 春季 · 深圳考位保留服务
+  price_range:
+  - 299
+  - 499
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-OTHER-SPRING
+  region: other
+  batch: spring
+  title: AMC12 美国数学竞赛 2025 春季 · 其他城市考位保留服务
+  price_range:
+  - 399
+  - 599
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+- id: AMC12-REG-OTHER-AUTUMN
+  region: other
+  batch: autumn
+  title: AMC12 美国数学竞赛 2025 秋季 · 其他城市考位保留服务
+  price_range:
+  - 399
+  - 599
+  delivery: service
+  selling_points:
+  - 'TODO: 官方渠道卖点'
+  - 'TODO: 代办服务卖点'
+  - 'TODO: 考前支持卖点'
+  target_audience: 'TODO: 按 region + batch 填写目标人群'
+past_papers:
+- id: AMC12-PAST-2010-2014-PAPER-FULL
+  year_range: 2010-2014
+  form: paper
+  with_solutions: true
+  title: AMC12 美国数学竞赛 真题合集 2010-2014 · 纸质版 · 含详解
+  price_range:
+  - 49
+  - 79
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2010-2014-PAPER-ONLY
+  year_range: 2010-2014
+  form: paper
+  with_solutions: false
+  title: AMC12 美国数学竞赛 真题合集 2010-2014 · 纸质版 · 纯题
+  price_range:
+  - 29
+  - 59
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2010-2014-PDF-FULL
+  year_range: 2010-2014
+  form: pdf
+  with_solutions: true
+  title: AMC12 美国数学竞赛 真题合集 2010-2014 · 电子版 · 含详解
+  price_range:
+  - 29
+  - 59
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2010-2014-PDF-ONLY
+  year_range: 2010-2014
+  form: pdf
+  with_solutions: false
+  title: AMC12 美国数学竞赛 真题合集 2010-2014 · 电子版 · 纯题
+  price_range:
+  - 9
+  - 39
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2015-2019-PAPER-FULL
+  year_range: 2015-2019
+  form: paper
+  with_solutions: true
+  title: AMC12 美国数学竞赛 真题合集 2015-2019 · 纸质版 · 含详解
+  price_range:
+  - 59
+  - 89
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2015-2019-PAPER-ONLY
+  year_range: 2015-2019
+  form: paper
+  with_solutions: false
+  title: AMC12 美国数学竞赛 真题合集 2015-2019 · 纸质版 · 纯题
+  price_range:
+  - 39
+  - 69
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2015-2019-PDF-FULL
+  year_range: 2015-2019
+  form: pdf
+  with_solutions: true
+  title: AMC12 美国数学竞赛 真题合集 2015-2019 · 电子版 · 含详解
+  price_range:
+  - 39
+  - 69
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2015-2019-PDF-ONLY
+  year_range: 2015-2019
+  form: pdf
+  with_solutions: false
+  title: AMC12 美国数学竞赛 真题合集 2015-2019 · 电子版 · 纯题
+  price_range:
+  - 19
+  - 49
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2020-2024-PAPER-FULL
+  year_range: 2020-2024
+  form: paper
+  with_solutions: true
+  title: AMC12 美国数学竞赛 真题合集 2020-2024 · 纸质版 · 含详解
+  price_range:
+  - 79
+  - 109
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2020-2024-PAPER-ONLY
+  year_range: 2020-2024
+  form: paper
+  with_solutions: false
+  title: AMC12 美国数学竞赛 真题合集 2020-2024 · 纸质版 · 纯题
+  price_range:
+  - 59
+  - 89
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2020-2024-PDF-FULL
+  year_range: 2020-2024
+  form: pdf
+  with_solutions: true
+  title: AMC12 美国数学竞赛 真题合集 2020-2024 · 电子版 · 含详解
+  price_range:
+  - 59
+  - 89
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+- id: AMC12-PAST-2020-2024-PDF-ONLY
+  year_range: 2020-2024
+  form: pdf
+  with_solutions: false
+  title: AMC12 美国数学竞赛 真题合集 2020-2024 · 电子版 · 纯题
+  price_range:
+  - 39
+  - 69
+  selling_points:
+  - 'TODO: 覆盖范围卖点'
+  - 'TODO: 内容形态卖点'
+  - 'TODO: 使用场景卖点'
+trial_classes:
+- id: AMC12-TRIAL-LIVE-1H
+  subtype: live
+  title: AMC12 美国数学竞赛 体验课 · 1 小时直播体验
+  price_range:
+  - 0
+  - 9.9
+  duration_min: 60
+  delivery: live
+  selling_points:
+  - 'TODO: 时长与形态卖点'
+  - 'TODO: 讲课风格卖点'
+  - 'TODO: 配套资源卖点'
+  target_audience: 'TODO: 按试听类型填写目标人群'
+- id: AMC12-TRIAL-LIVE-2H
+  subtype: trial
+  title: AMC12 美国数学竞赛 体验课 · 2 小时系统试听
+  price_range:
+  - 9.9
+  - 29.9
+  duration_min: 120
+  delivery: live
+  selling_points:
+  - 'TODO: 时长与形态卖点'
+  - 'TODO: 讲课风格卖点'
+  - 'TODO: 配套资源卖点'
+  target_audience: 'TODO: 按试听类型填写目标人群'
+- id: AMC12-TRIAL-RECORD
+  subtype: record
+  title: AMC12 美国数学竞赛 体验课 · 录播回放
+  price_range:
+  - 0
+  - 9.9
+  duration_min: 60
+  delivery: record
+  selling_points:
+  - 'TODO: 时长与形态卖点'
+  - 'TODO: 讲课风格卖点'
+  - 'TODO: 配套资源卖点'
+  target_audience: 'TODO: 按试听类型填写目标人群'
+textbooks:
+- id: AMC12-BOOK-BASIC-PAPER
+  volume: basic
+  form: paper
+  title: AMC12 美国数学竞赛 备考教材 · 基础册 · 纸质版
+  price_range:
+  - 68
+  - 108
+  selling_points:
+  - 'TODO: 结构卖点'
+  - 'TODO: 解析卖点'
+  - 'TODO: 使用场景卖点'
+  target_audience: 'TODO: 按 volume × form 填写目标人群'
+- id: AMC12-BOOK-BASIC-PDF
+  volume: basic
+  form: pdf
+  title: AMC12 美国数学竞赛 备考教材 · 基础册 · 电子版
+  price_range:
+  - 39
+  - 69
+  selling_points:
+  - 'TODO: 结构卖点'
+  - 'TODO: 解析卖点'
+  - 'TODO: 使用场景卖点'
+  target_audience: 'TODO: 按 volume × form 填写目标人群'
+- id: AMC12-BOOK-ADV-PAPER
+  volume: advanced
+  form: paper
+  title: AMC12 美国数学竞赛 备考教材 · 进阶册 · 纸质版
+  price_range:
+  - 88
+  - 128
+  selling_points:
+  - 'TODO: 结构卖点'
+  - 'TODO: 解析卖点'
+  - 'TODO: 使用场景卖点'
+  target_audience: 'TODO: 按 volume × form 填写目标人群'
+- id: AMC12-BOOK-ADV-PDF
+  volume: advanced
+  form: pdf
+  title: AMC12 美国数学竞赛 备考教材 · 进阶册 · 电子版
+  price_range:
+  - 59
+  - 89
+  selling_points:
+  - 'TODO: 结构卖点'
+  - 'TODO: 解析卖点'
+  - 'TODO: 使用场景卖点'
+  target_audience: 'TODO: 按 volume × form 填写目标人群'
+- id: AMC12-BOOK-SET-PAPER
+  volume: set
+  form: paper
+  title: AMC12 美国数学竞赛 备考教材 · 基础 + 进阶套装 · 纸质版
+  price_range:
+  - 138
+  - 198
+  selling_points:
+  - 'TODO: 结构卖点'
+  - 'TODO: 解析卖点'
+  - 'TODO: 使用场景卖点'
+  target_audience: 'TODO: 按 volume × form 填写目标人群'
+- id: AMC12-BOOK-SET-PDF
+  volume: set
+  form: pdf
+  title: AMC12 美国数学竞赛 备考教材 · 基础 + 进阶套装 · 电子版
+  price_range:
+  - 79
+  - 139
+  selling_points:
+  - 'TODO: 结构卖点'
+  - 'TODO: 解析卖点'
+  - 'TODO: 使用场景卖点'
+  target_audience: 'TODO: 按 volume × form 填写目标人群'
+plannings:
+- id: AMC12-PLAN-CONTEST-MONTH
+  scope: contest
+  duration: month
+  title: AMC12 美国数学竞赛 赛事规划 · 月度专项 · 1 对 1
+  price_range:
+  - 999
+  - 1999
+  delivery: service
+  selling_points:
+  - 'TODO: 陪跑周期卖点'
+  - 'TODO: 服务强度卖点'
+  - 'TODO: 交付物卖点'
+  target_audience: 'TODO: 按 contest + month 填写目标人群'
+- id: AMC12-PLAN-CONTEST-QUARTER
+  scope: contest
+  duration: quarter
+  title: AMC12 美国数学竞赛 赛事规划 · 季度专项 · 1 对 1
+  price_range:
+  - 2999
+  - 4999
+  delivery: service
+  selling_points:
+  - 'TODO: 陪跑周期卖点'
+  - 'TODO: 服务强度卖点'
+  - 'TODO: 交付物卖点'
+  target_audience: 'TODO: 按 contest + quarter 填写目标人群'
+- id: AMC12-PLAN-CONTEST-YEAR
+  scope: contest
+  duration: year
+  title: AMC12 美国数学竞赛 赛事规划 · 年度专项 · 1 对 1 · 不限时
+  price_range:
+  - 8999
+  - 15999
+  delivery: service
+  theme: crimson
+  selling_points:
+  - 'TODO: 陪跑周期卖点'
+  - 'TODO: 服务强度卖点'
+  - 'TODO: 交付物卖点'
+  target_audience: 'TODO: 按 contest + year 填写目标人群'
+- id: AMC12-PLAN-COLLEGE-MONTH
+  scope: college
+  duration: month
+  title: 留学背景规划 · 含 AMC12 美国数学竞赛 方向
+  price_range:
+  - 1499
+  - 2999
+  delivery: service
+  selling_points:
+  - 'TODO: 陪跑周期卖点'
+  - 'TODO: 服务强度卖点'
+  - 'TODO: 交付物卖点'
+  target_audience: 'TODO: 按 college + month 填写目标人群'
+- id: AMC12-PLAN-COLLEGE-QUARTER
+  scope: college
+  duration: quarter
+  title: 留学背景规划 · 含 AMC12 美国数学竞赛 方向
+  price_range:
+  - 3999
+  - 6999
+  delivery: service
+  selling_points:
+  - 'TODO: 陪跑周期卖点'
+  - 'TODO: 服务强度卖点'
+  - 'TODO: 交付物卖点'
+  target_audience: 'TODO: 按 college + quarter 填写目标人群'
+- id: AMC12-PLAN-COLLEGE-YEAR
+  scope: college
+  duration: year
+  title: 留学背景规划 · 含 AMC12 美国数学竞赛 方向
+  price_range:
+  - 12999
+  - 29999
+  delivery: service
+  theme: crimson
+  selling_points:
+  - 'TODO: 陪跑周期卖点'
+  - 'TODO: 服务强度卖点'
+  - 'TODO: 交付物卖点'
+  target_audience: 'TODO: 按 college + year 填写目标人群'
+bundles:
+- id: AMC12-BUNDLE-BOOK-REG
+  title: AMC12 教材 + 报名 · 打包
+  components:
+  - AMC12-BOOK-SET-PAPER
+  - AMC12-REG-ONLINE-SPRING
+  price_range:
+  - 299
+  - 399
+  discount_hint: 'TODO: 折扣幅度'
+  selling_points:
+  - 'TODO: 教材 + 考位 组合价值'
+  target_audience: 确定参赛 / 需要教材与报名一起搞定
+- id: AMC12-BUNDLE-BOOK-PAST
+  title: AMC12 教材 + 真题 · 打包
+  components:
+  - AMC12-BOOK-SET-PAPER
+  - AMC12-PAST-2020-2024-PAPER-FULL
+  price_range:
+  - 199
+  - 279
+  discount_hint: 'TODO: 折扣幅度'
+  selling_points:
+  - 'TODO: 教材 + 真题 组合价值'
+  target_audience: 刷题派 / 想学完立刻练真题
+- id: AMC12-BUNDLE-BOOK-TRIAL
+  title: AMC12 教材 + 体验课 · 打包
+  components:
+  - AMC12-BOOK-BASIC-PAPER
+  - AMC12-TRIAL-LIVE-2H
+  price_range:
+  - 79
+  - 129
+  discount_hint: 'TODO: 折扣幅度'
+  selling_points:
+  - 'TODO: 教材 + 试听 组合价值'
+  target_audience: 犹豫要不要报课 / 先试再决定
+- id: AMC12-BUNDLE-BOOK-PLAN
+  title: AMC12 教材 + 赛事规划 · 打包
+  components:
+  - AMC12-BOOK-SET-PAPER
+  - AMC12-PLAN-CONTEST-QUARTER
+  price_range:
+  - 3099
+  - 5099
+  discount_hint: 'TODO: 折扣幅度'
+  selling_points:
+  - 'TODO: 规划 + 教材 组合价值'
+  target_audience: 高投入备考 / 要规划 + 教材全套
+- id: AMC12-BUNDLE-PAST-TRIAL
+  title: AMC12 真题 + 体验课 · 打包
+  components:
+  - AMC12-PAST-2020-2024-PDF-FULL
+  - AMC12-TRIAL-LIVE-1H
+  price_range:
+  - 49
+  - 79
+  discount_hint: 'TODO: 折扣幅度'
+  selling_points:
+  - 'TODO: 真题 + 试听 组合价值'
+  target_audience: 轻量备考 / 低预算快速启动
+- id: AMC12-BUNDLE-FULL
+  title: AMC12 备考全家桶
+  components:
+  - AMC12-BOOK-SET-PAPER
+  - AMC12-PAST-2020-2024-PAPER-FULL
+  - AMC12-MOCK-SPRINT-50
+  - AMC12-REG-ONLINE-SPRING
+  - AMC12-TRIAL-LIVE-2H
+  price_range:
+  - 599
+  - 899
+  discount_hint: 'TODO: 折扣幅度'
+  selling_points:
+  - 'TODO: 全家桶组合价值'
+  target_audience: 完整备考刚需 / 一次配齐省心
+  theme: crimson

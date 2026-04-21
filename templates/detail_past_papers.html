@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('azure') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('past-papers / archive') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}<span class="kv"><span class="dot"></span>{{ kv }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Content Breakdown -->
+<section data-id="content">
+  <div class="s-head">
+    <span class="caption">WHAT YOU GET</span>
+    <h2>这套真题 <span class="hl">包含哪些内容</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.content %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S03 · Solution Style -->
+<section data-id="solution">
+  <div class="s-head">
+    <span class="caption">EXPLANATION STYLE</span>
+    <h2>解析不止答案 <span class="hl">三栏讲清思路</span></h2>
+  </div>
+  <div class="evidence">
+    <div class="three">
+      {% for c in sku.solution %}
+      <div class="col"><h4>{{ c.title }}</h4><p>{{ c.desc }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- S04 · Usage Roadmap -->
+<section data-id="usage">
+  <div class="s-head">
+    <span class="caption">HOW TO USE</span>
+    <h2>真题正确打开方式 <span class="hl">四步法</span></h2>
+    <p class="sub">刷 → 对 → 看 → 补 · 闭环才能真正提分</p>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.usage %}
+    <div class="step"><div class="card">
+      <span class="num">STEP {{ loop.index }} / {{ sku.usage | length }}</span>
+      <h3>{{ step.title }}</h3><p>{{ step.desc }}</p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S05 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>不同阶段 <span class="hl">不同用法</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S06 · Paper vs PDF -->
+<section data-id="form">
+  <div class="s-head">
+    <span class="caption">PAPER OR PDF</span>
+    <h2>纸质 vs 电子 <span class="hl">按需选择</span></h2>
+  </div>
+  <div class="compare">
+    <div class="col good">
+      <h4>纸质版</h4>
+      <ul>{% for p in sku.form.paper %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>电子版</h4>
+      <ul>{% for p in sku.form.pdf %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S07 · Shipping -->
+<section data-id="shipping">
+  <div class="s-head">
+    <span class="caption">SHIPPING</span>
+    <h2>发货方式 <span class="hl">与时效</span></h2>
+  </div>
+  <div class="points">
+    {% for s in sku.shipping %}
+    <div class="point"><span class="tag">{{ s.tag }}</span><span class="txt">{{ s.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>常见 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa"><div class="q">{{ f.q }}</div><div class="a">{{ f.a }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S09 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('crimson') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('planning / service') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}<span class="kv"><span class="dot"></span>{{ kv }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Why Planning (自学迷茫 vs 有人规划) -->
+<section data-id="pains">
+  <div class="s-head">
+    <span class="caption">WHY YOU NEED A PLAN</span>
+    <h2>自学摸着石头 vs <span class="hl">有人规划陪跑</span></h2>
+    <p class="sub">备考不是堆时间 · 是按路径 × 节奏 × 反馈 走完闭环</p>
+  </div>
+  <div class="compare">
+    <div class="col bad">
+      <h4>自己摸索</h4>
+      <ul>{% for p in sku.pains.bad %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>有人规划</h4>
+      <ul>{% for p in sku.pains.good %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S03 · Service Scope -->
+<section data-id="service">
+  <div class="s-head">
+    <span class="caption">WHAT WE DO</span>
+    <h2>规划师 <span class="hl">做哪些事</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.service %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S04 · Methodology -->
+<section data-id="methodology">
+  <div class="s-head">
+    <span class="caption">HOW WE PLAN</span>
+    <h2>规划方法论 <span class="hl">三步定路径</span></h2>
+    <p class="sub">不是拍脑袋给方案 · 是从诊断到推演再到落地</p>
+  </div>
+  <div class="evidence">
+    <div class="three">
+      {% for c in sku.methodology %}
+      <div class="col"><h4>{{ c.title }}</h4><p>{{ c.desc }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- S05 · Flow -->
+<section data-id="flow">
+  <div class="s-head">
+    <span class="caption">HOW IT WORKS</span>
+    <h2>服务流程 <span class="hl">四步闭环</span></h2>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.flow %}
+    <div class="step"><div class="card">
+      <span class="num">STEP {{ loop.index }} / {{ sku.flow | length }}</span>
+      <h3>{{ step.title }}</h3><p>{{ step.desc }}</p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S06 · Deliverables -->
+<section data-id="deliverables">
+  <div class="s-head">
+    <span class="caption">DELIVERABLES</span>
+    <h2>你会拿到 <span class="hl">哪些交付物</span></h2>
+  </div>
+  <div class="boxlist">
+    <ul>{% for d in sku.deliverables %}<li>{{ d }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<!-- S07 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>适合 <span class="hl">哪类学员</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>常见 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa"><div class="q">{{ f.q }}</div><div class="a">{{ f.a }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S09 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>

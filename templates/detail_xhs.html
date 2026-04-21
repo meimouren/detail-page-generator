@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+<style>
+/* ==================================================================
+   XHS · 小红书九宫格卡片样式 (1242 × 1660 · 3:4)
+   复用 design_system.css 的 --primary / --accent 等主题变量
+   ================================================================== */
+body { background: #F1F5F9; padding: 40px 0; }
+
+.xhs-card {
+  width: 1242px;
+  height: 1660px;
+  margin: 0 auto 40px;
+  background: linear-gradient(180deg, var(--bg-from), var(--bg-to));
+  padding: 96px;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-cn);
+  color: var(--text);
+}
+
+.xhs-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+  background-size: 28px 28px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.xhs-card > * { position: relative; z-index: 1; }
+
+.xhs-brand {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 22px; letter-spacing: 2px; color: var(--text-muted);
+  font-weight: 600;
+}
+.xhs-brand .logo-dot {
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--primary);
+}
+
+.xhs-page-num {
+  position: absolute; bottom: 60px; right: 96px;
+  font-size: 28px; font-weight: 700; color: var(--text-soft);
+  letter-spacing: 2px;
+}
+
+/* ---------- Card 1 · Cover ---------- */
+.xhs-card.cover { display: flex; flex-direction: column; justify-content: center; }
+.xhs-card.cover .chip {
+  display: inline-block; align-self: flex-start;
+  background: var(--primary); color: #fff;
+  padding: 14px 32px; border-radius: 999px;
+  font-size: 28px; font-weight: 700; letter-spacing: 1px;
+  margin-bottom: 48px;
+}
+.xhs-card.cover h1 {
+  font-size: 140px; line-height: 1.12; font-weight: 900;
+  color: var(--text); letter-spacing: -2px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.xhs-card.cover h1 .hl {
+  background-image: linear-gradient(180deg, transparent 60%, var(--accent) 60%, var(--accent) 92%, transparent 92%);
+  padding: 0 8px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.xhs-card.cover p.tagline {
+  font-size: 36px; line-height: 1.55; color: var(--text-muted);
+  margin-top: 48px; max-width: 960px;
+}
+.xhs-card.cover .kvs {
+  display: flex; flex-wrap: wrap; gap: 16px; margin-top: 64px;
+}
+.xhs-card.cover .kvs span {
+  background: #fff; border: 2px solid var(--border);
+  padding: 14px 28px; border-radius: 999px;
+  font-size: 26px; font-weight: 600; color: var(--text);
+}
+
+/* ---------- Generic head (caption + h2) ---------- */
+.xhs-head { margin-bottom: 64px; }
+.xhs-head .caption {
+  display: inline-block;
+  background: var(--primary-soft); color: var(--primary-dark);
+  padding: 10px 24px; border-radius: 999px;
+  font-size: 22px; font-weight: 700; letter-spacing: 3px;
+  margin-bottom: 24px; font-family: var(--font-en);
+}
+.xhs-head h2 {
+  font-size: 80px; font-weight: 900; line-height: 1.18;
+  color: var(--text); letter-spacing: -1px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.xhs-head h2 .hl {
+  color: var(--primary);
+  background-image: linear-gradient(180deg, transparent 62%, var(--accent) 62%, var(--accent) 88%, transparent 88%);
+  padding: 0 6px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.xhs-head .sub {
+  font-size: 28px; color: var(--text-muted); margin-top: 20px; line-height: 1.55;
+}
+
+/* ---------- Card · Features (3 stacked) ---------- */
+.xhs-features { display: flex; flex-direction: column; gap: 28px; }
+.xhs-features .row {
+  display: flex; align-items: center; gap: 36px;
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 28px; padding: 36px 40px;
+  box-shadow: var(--shadow-sm);
+}
+.xhs-features .ico {
+  flex: 0 0 120px; width: 120px; height: 120px;
+  border-radius: 28px;
+  background: var(--primary-soft); color: var(--primary-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; font-weight: 900;
+}
+.xhs-features .txt h3 { font-size: 44px; font-weight: 800; margin-bottom: 10px; }
+.xhs-features .txt p { font-size: 28px; color: var(--text-muted); line-height: 1.55; }
+
+/* ---------- Card · Value grid (2×2) ---------- */
+.xhs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.xhs-grid .tile {
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 28px; padding: 44px 40px;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 16px;
+  min-height: 280px;
+}
+.xhs-grid .tile .ico {
+  width: 88px; height: 88px; border-radius: 22px;
+  background: var(--primary-soft); color: var(--primary-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; font-weight: 900;
+}
+.xhs-grid .tile h3 { font-size: 36px; font-weight: 800; }
+.xhs-grid .tile p { font-size: 24px; color: var(--text-muted); line-height: 1.55; }
+
+/* ---------- Card · Steps ---------- */
+.xhs-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.xhs-steps .step {
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 28px; padding: 40px;
+  box-shadow: var(--shadow-sm);
+  min-height: 300px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.xhs-steps .step .num {
+  display: inline-block; align-self: flex-start;
+  background: var(--primary); color: #fff;
+  padding: 10px 22px; border-radius: 12px;
+  font-size: 22px; font-weight: 800; font-family: var(--font-en);
+  letter-spacing: 2px;
+}
+.xhs-steps .step h3 { font-size: 36px; font-weight: 800; }
+.xhs-steps .step p { font-size: 24px; color: var(--text-muted); line-height: 1.55; }
+
+/* ---------- Card · Audience ---------- */
+.xhs-aud { display: flex; flex-direction: column; gap: 28px; }
+.xhs-aud .point {
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 28px; padding: 40px 44px;
+  box-shadow: var(--shadow-sm);
+  display: flex; gap: 32px; align-items: center;
+}
+.xhs-aud .point .tag {
+  flex: 0 0 auto;
+  background: var(--accent-soft); color: var(--primary-dark);
+  padding: 18px 28px; border-radius: 18px;
+  font-size: 30px; font-weight: 800;
+  white-space: nowrap;
+}
+.xhs-aud .point .txt { font-size: 28px; color: var(--text-muted); line-height: 1.55; }
+
+/* ---------- Card · FAQ ---------- */
+.xhs-faq { display: flex; flex-direction: column; gap: 28px; }
+.xhs-faq .qa {
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 28px; padding: 40px 44px;
+  box-shadow: var(--shadow-sm);
+}
+.xhs-faq .qa .q {
+  font-size: 34px; font-weight: 800; color: var(--text);
+  margin-bottom: 16px; position: relative; padding-left: 48px;
+}
+.xhs-faq .qa .q::before {
+  content: "Q"; position: absolute; left: 0; top: -2px;
+  background: var(--primary); color: #fff;
+  width: 38px; height: 38px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-en); font-weight: 900; font-size: 22px;
+}
+.xhs-faq .qa .a { font-size: 26px; color: var(--text-muted); line-height: 1.6; padding-left: 48px; }
+
+/* ---------- Card · CTA ---------- */
+.xhs-card.cta {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; color: #fff;
+}
+.xhs-card.cta::before { display: none; }
+.xhs-card.cta h2 {
+  font-size: 110px; font-weight: 900; line-height: 1.2;
+  margin-bottom: 40px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.xhs-card.cta p {
+  font-size: 36px; line-height: 1.55; opacity: 0.92;
+  margin-bottom: 72px; max-width: 960px;
+}
+.xhs-card.cta .btn {
+  display: inline-block;
+  background: var(--accent); color: var(--text);
+  padding: 34px 80px; border-radius: 999px;
+  font-size: 42px; font-weight: 900;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.xhs-card.cta .xhs-brand { color: rgba(255,255,255,0.8); position: absolute; top: 96px; left: 96px; }
+.xhs-card.cta .xhs-brand .logo-dot { background: #fff; }
+.xhs-card.cta .xhs-page-num { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body class="theme-{{ sku.theme | default('azure') }}">
+
+{# -------- 智能字段映射:不同商品类型使用不同字段名 -------- #}
+{% set grid_items = sku.structure or sku.content or sku.composition or sku.components or sku.service or sku.strategy %}
+{% set steps = sku.roadmap or sku.flow or sku.usage or sku.methodology %}
+{% set total_pages = 7 %}
+
+<!-- Card 01 · Cover -->
+<div class="xhs-card cover theme-{{ sku.theme | default('azure') }}" data-id="cover">
+  <div class="xhs-brand"><span class="logo-dot"></span>AMC 备考 · {{ sku.hero.chip | default('精选好物') }}</div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+    <span class="chip">{{ sku.hero.chip }}</span>
+    <h1>{{ sku.hero.title }}</h1>
+    <p class="tagline">{{ sku.hero.tagline }}</p>
+    <div class="kvs">
+      {% for kv in sku.hero.kvs %}<span>{{ kv }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="xhs-page-num">01 / {{ total_pages }}</div>
+</div>
+
+<!-- Card 02 · Features -->
+<div class="xhs-card theme-{{ sku.theme | default('azure') }}" data-id="features">
+  <div class="xhs-brand"><span class="logo-dot"></span>为什么值得入手</div>
+  <div class="xhs-head" style="margin-top: 48px;">
+    <span class="caption">KEY FEATURES</span>
+    <h2>三大亮点 <span class="hl">一眼看清</span></h2>
+  </div>
+  <div class="xhs-features">
+    {% for f in sku.hero.features %}
+    <div class="row">
+      <div class="ico">{{ f.ico }}</div>
+      <div class="txt"><h3>{{ f.title }}</h3><p>{{ f.desc }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="xhs-page-num">02 / {{ total_pages }}</div>
+</div>
+
+<!-- Card 03 · Value (grid) -->
+{% if grid_items %}
+<div class="xhs-card theme-{{ sku.theme | default('azure') }}" data-id="value">
+  <div class="xhs-brand"><span class="logo-dot"></span>具体包含什么</div>
+  <div class="xhs-head" style="margin-top: 48px;">
+    <span class="caption">WHAT'S INSIDE</span>
+    <h2>核心内容 <span class="hl">四块拼图</span></h2>
+  </div>
+  <div class="xhs-grid">
+    {% for t in grid_items[:4] %}
+    <div class="tile">
+      <div class="ico">{{ t.ico | default('·') }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="xhs-page-num">03 / {{ total_pages }}</div>
+</div>
+{% endif %}
+
+<!-- Card 04 · Steps -->
+{% if steps %}
+<div class="xhs-card theme-{{ sku.theme | default('azure') }}" data-id="steps">
+  <div class="xhs-brand"><span class="logo-dot"></span>怎么用才能提分</div>
+  <div class="xhs-head" style="margin-top: 48px;">
+    <span class="caption">HOW TO USE</span>
+    <h2>四步走 <span class="hl">闭环执行</span></h2>
+  </div>
+  <div class="xhs-steps">
+    {% for s in steps[:4] %}
+    <div class="step">
+      <span class="num">STEP {{ loop.index }}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="xhs-page-num">04 / {{ total_pages }}</div>
+</div>
+{% endif %}
+
+<!-- Card 05 · Audience -->
+{% if sku.audience %}
+<div class="xhs-card theme-{{ sku.theme | default('azure') }}" data-id="audience">
+  <div class="xhs-brand"><span class="logo-dot"></span>适合哪类同学</div>
+  <div class="xhs-head" style="margin-top: 48px;">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>对号入座 <span class="hl">按需选择</span></h2>
+  </div>
+  <div class="xhs-aud">
+    {% for a in sku.audience[:4] %}
+    <div class="point">
+      <span class="tag">{{ a.tag }}</span>
+      <span class="txt">{{ a.txt }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="xhs-page-num">05 / {{ total_pages }}</div>
+</div>
+{% endif %}
+
+<!-- Card 06 · FAQ (top 3) -->
+{% if sku.faq %}
+<div class="xhs-card theme-{{ sku.theme | default('azure') }}" data-id="faq">
+  <div class="xhs-brand"><span class="logo-dot"></span>大家都在问</div>
+  <div class="xhs-head" style="margin-top: 48px;">
+    <span class="caption">FAQ</span>
+    <h2>高频问题 <span class="hl">一次讲清</span></h2>
+  </div>
+  <div class="xhs-faq">
+    {% for f in sku.faq[:3] %}
+    <div class="qa">
+      <div class="q">{{ f.q }}</div>
+      <div class="a">{{ f.a }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="xhs-page-num">06 / {{ total_pages }}</div>
+</div>
+{% endif %}
+
+<!-- Card 07 · CTA -->
+<div class="xhs-card cta theme-{{ sku.theme | default('azure') }}" data-id="cta">
+  <div class="xhs-brand"><span class="logo-dot"></span>AMC 备考 · 我们更懂你</div>
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+  <div class="xhs-page-num">07 / {{ total_pages }}</div>
+</div>
+
+</body>
+</html>

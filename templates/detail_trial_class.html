@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('azure') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('trial-class / live') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}<span class="kv"><span class="dot"></span>{{ kv }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Why Trial (不试就报 vs 先试再定) -->
+<section data-id="why">
+  <div class="s-head">
+    <span class="caption">WHY TRIAL FIRST</span>
+    <h2>不试就报 vs <span class="hl">先试再定</span></h2>
+    <p class="sub">报课是长期投入 · 风格合不合适,先上一节最直接</p>
+  </div>
+  <div class="compare">
+    <div class="col bad">
+      <h4>不试直接报</h4>
+      <ul>{% for p in sku.why.bad %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>先上体验课</h4>
+      <ul>{% for p in sku.why.good %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S03 · Lesson Content -->
+<section data-id="content">
+  <div class="s-head">
+    <span class="caption">WHAT YOU LEARN</span>
+    <h2>这节课 <span class="hl">讲什么</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.content %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S04 · Teacher Style -->
+<section data-id="teacher">
+  <div class="s-head">
+    <span class="caption">TEACHING STYLE</span>
+    <h2>老师的 <span class="hl">讲课风格</span></h2>
+    <p class="sub">方法论 · 讲思路 · 讲"为什么这样想"</p>
+  </div>
+  <div class="evidence">
+    <div class="three">
+      {% for c in sku.teacher %}
+      <div class="col"><h4>{{ c.title }}</h4><p>{{ c.desc }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- S05 · Flow -->
+<section data-id="flow">
+  <div class="s-head">
+    <span class="caption">HOW IT WORKS</span>
+    <h2>体验课 <span class="hl">流程</span></h2>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.flow %}
+    <div class="step"><div class="card">
+      <span class="num">STEP {{ loop.index }} / {{ sku.flow | length }}</span>
+      <h3>{{ step.title }}</h3><p>{{ step.desc }}</p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S06 · Trial vs Formal -->
+<section data-id="vs">
+  <div class="s-head">
+    <span class="caption">TRIAL vs FORMAL</span>
+    <h2>体验课 vs <span class="hl">正式课</span></h2>
+  </div>
+  <div class="compare">
+    <div class="col good">
+      <h4>体验课</h4>
+      <ul>{% for p in sku.vs.trial %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>正式课</h4>
+      <ul>{% for p in sku.vs.formal %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S07 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>这节课 <span class="hl">适合谁来</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>常见 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa"><div class="q">{{ f.q }}</div><div class="a">{{ f.a }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S09 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>

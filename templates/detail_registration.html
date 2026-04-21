@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ sku.title }}</title>
+<style>{{ design_system_css }}</style>
+</head>
+<body class="theme-{{ sku.theme | default('azure') }}">
+
+<!-- S01 · Hero -->
+<section class="hero" data-id="hero">
+  <div class="window-bar">
+    <i class="r"></i><i class="y"></i><i class="g"></i>
+    <span class="url">{{ sku.hero.url | default('registration / service') }}</span>
+  </div>
+  <span class="chip">{{ sku.hero.chip }}</span>
+  <h1>{{ sku.hero.title }}</h1>
+  <p class="tagline">{{ sku.hero.tagline }}</p>
+  <div class="features">
+    {% for f in sku.hero.features %}
+    <div class="feature">
+      <div class="ico">{{ f.ico }}</div>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kv-row">
+    {% for kv in sku.hero.kvs %}<span class="kv"><span class="dot"></span>{{ kv }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- S02 · Why Us (自己报 vs 找我们报) -->
+<section data-id="pains">
+  <div class="s-head">
+    <span class="caption">WHY THIS SERVICE</span>
+    <h2>自己报 vs <span class="hl">我们代报</span></h2>
+    <p class="sub">报名不只是提交表单 · 考位 / 时段 / 平台操作 都要踩过坑才知道</p>
+  </div>
+  <div class="compare">
+    <div class="col bad">
+      <h4>自己折腾</h4>
+      <ul>{% for p in sku.pains.bad %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div class="col good">
+      <h4>交给我们</h4>
+      <ul>{% for p in sku.pains.good %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- S03 · Service Scope -->
+<section data-id="service">
+  <div class="s-head">
+    <span class="caption">WHAT'S INCLUDED</span>
+    <h2>代报服务 <span class="hl">包含哪些</span></h2>
+  </div>
+  <div class="grid-4">
+    {% for t in sku.service %}
+    <div class="tile">
+      <div class="ico">{{ t.ico }}</div>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S04 · Registration Flow -->
+<section data-id="flow">
+  <div class="s-head">
+    <span class="caption">HOW IT WORKS</span>
+    <h2>报名流程 <span class="hl">四步搞定</span></h2>
+  </div>
+  <div class="roadmap">
+    {% for step in sku.flow %}
+    <div class="step"><div class="card">
+      <span class="num">STEP {{ loop.index }} / {{ sku.flow | length }}</span>
+      <h3>{{ step.title }}</h3><p>{{ step.desc }}</p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S05 · Timeline -->
+<section data-id="timeline">
+  <div class="s-head">
+    <span class="caption">KEY DATES</span>
+    <h2>关键时间点 <span class="hl">一表看清</span></h2>
+  </div>
+  <div class="points">
+    {% for t in sku.timeline %}
+    <div class="point"><span class="tag">{{ t.tag }}</span><span class="txt">{{ t.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if sku.audience %}
+<!-- S06 · Audience -->
+<section data-id="audience">
+  <div class="s-head">
+    <span class="caption">WHO IT'S FOR</span>
+    <h2>适合 <span class="hl">哪些同学</span></h2>
+  </div>
+  <div class="points">
+    {% for a in sku.audience %}
+    <div class="point"><span class="tag">{{ a.tag }}</span><span class="txt">{{ a.txt }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- S07 · FAQ -->
+<section data-id="faq">
+  <div class="s-head">
+    <span class="caption">FAQ</span>
+    <h2>常见 <span class="hl">{{ sku.faq | length }} 个问题</span></h2>
+  </div>
+  <div class="faq">
+    {% for f in sku.faq %}
+    <div class="qa"><div class="q">{{ f.q }}</div><div class="a">{{ f.a }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- S08 · CTA -->
+<section class="cta" data-id="cta">
+  <h2>{{ sku.cta.title }}</h2>
+  <p>{{ sku.cta.sub }}</p>
+  <span class="btn">{{ sku.cta.btn }}</span>
+</section>
+
+</body>
+</html>
